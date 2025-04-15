@@ -2,15 +2,11 @@
 
 My Portfolio
 
-## Getting Started
+🌐 My Portfolio 
+![Screenshot (14)](https://github.com/user-attachments/assets/0657c801-2d4e-4e1c-847d-3e38d9c31790)
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+![Screenshot (15)](https://github.com/user-attachments/assets/49d08abb-76d0-4155-8803-ae9576a445c3)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![Screenshot (16)](https://github.com/user-attachments/assets/3de93e1c-103c-4592-a2e9-b0f8f9b96988)
