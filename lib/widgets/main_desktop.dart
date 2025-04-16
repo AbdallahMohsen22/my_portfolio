@@ -32,7 +32,7 @@ class MainDesktop extends StatelessWidget {
                 width: 250,
                 child: ElevatedButton(
                   onPressed: (){},
-                  child: Text("Get in touch"),
+                  child: Text("Get in touch",style: TextStyle(color: AppColors.whitePrimary),),
                 ),
               ),
             ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../constants/colors.dart';
 
 class SiteLogo extends StatelessWidget {
   const SiteLogo({super.key, this.onTap});
@@ -14,7 +13,7 @@ class SiteLogo extends StatelessWidget {
           fontSize: 22,
           fontWeight: FontWeight.bold,
           decoration: TextDecoration.underline,
-          color: AppColors.yellowSecondary
+          color: Color(0xFF07BDFF),
       ),),
     );
   }

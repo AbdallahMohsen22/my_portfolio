@@ -8,7 +8,7 @@ ThemeData kCustomTheme = ThemeData.dark().copyWith(
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.yellowPrimary,
+      backgroundColor: AppColors.lightBlue,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(100),
       ),

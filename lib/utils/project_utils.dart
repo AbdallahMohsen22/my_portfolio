@@ -24,61 +24,73 @@ List<ProjectUtils> hobbyProjectUtils = [
     title: 'Sila Mart سيلا مارت',
     subtitle:
     'Sila Mart Online Supermarket for Online Shopping.',
-
     iosLink:
     'https://apps.apple.com/eg/app/sila-mart-%D8%B3%D9%8A%D9%84%D8%A7-%D9%85%D8%A7%D8%B1%D8%AA/id1530749900?platform=iphone',
   ),
+
   ProjectUtils(
-    image: 'assets/images/projects/1.png',
-    title: 'English Learning App',
+    image: 'assets/images/projects/04.png',
+    title: 'Tasbeeh Counter',
     subtitle:
-        'This is a comprehensive English learning app for practicing and competing with each other.',
+        'This is a simple dzikr counter app for muslims with persistent storage',
     androidLink:
-        'https://play.google.com/store/apps/details?id=com.shohatech.eduza',
+        'https://play.google.com/store/apps/details?id=com.shohatech.tasbeeh',
   ),
-  // ProjectUtils(
-  //   image: 'assets/images/projects/02.png',
-  //   title: 'English Dictionary App',
-  //   subtitle:
-  //       'This is a dictionary application for English learners to easily look up word definitions.',
-  //   androidLink:
-  //       'https://play.google.com/store/apps/details?id=com.shohatech.eduza_eng_dictionary',
-  //   iosLink:
-  //       "https://apps.apple.com/us/app/eduza-english-dictionary/id6443770339",
-  // ),
-  // ProjectUtils(
-  //     image: 'assets/images/projects/03.png',
-  //     title: 'Pocket Dictionary',
-  //     subtitle:
-  //         'This is a word memorising app to save and play your own words as quizes',
-  //     androidLink:
-  //         'https://play.google.com/store/apps/details?id=com.shohruhak.eng_pocket_dictionary',
-  //     iosLink:
-  //         'https://apps.apple.com/tr/app/pocket-dictionary-1/id6447465115'),
-  // ProjectUtils(
-  //   image: 'assets/images/projects/04.png',
-  //   title: 'Tasbeeh Counter',
-  //   subtitle:
-  //       'This is a simple dzikr counter app for muslims with persistent storage',
-  //   androidLink:
-  //       'https://play.google.com/store/apps/details?id=com.shohatech.tasbeeh',
-  // ),
-  // ProjectUtils(
-  //   image: 'assets/images/projects/05.png',
-  //   title: 'Todo App',
-  //   subtitle: 'This is a simple task management app with persistent storage',
-  //   androidLink:
-  //       'https://play.google.com/store/apps/details?id=com.shohatech.todo',
-  //   iosLink: "https://apps.apple.com/us/app/eduza-todo/id6443970333",
-  // ),
-  // ProjectUtils(
-  //   image: 'assets/images/projects/06.png',
-  //   title: 'NotePad App',
-  //   subtitle: 'This is a note taking app for MacOS and Android',
-  //   androidLink:
-  //       'https://play.google.com/store/apps/details?id=com.shohatech.notepad',
-  //   iosLink: 'https://apps.apple.com/us/app/eduza-notepad/id6443973859',
-  // ),
+
+  ProjectUtils(
+    image: 'assets/images/projects/b_market.png',
+    title: 'بي ماركت',
+    subtitle:
+        'The Bilal Market shopping app lets you choose from a wide range of high-quality products and brands at the best prices, with various secure paid options.',
+    iosLink:
+        'https://apps.apple.com/eg/app/%D8%A8%D9%8A-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/id6501985466?platform=iphone',
+  ),
+
+  ProjectUtils(
+    image: 'assets/images/projects/eltlaga.png',
+    title: 'الثلاجة',
+    subtitle:
+    'The Fridge app allows everyone to choose from a wide selection of high-quality local and international products and brands at the best prices, along with various secure payment options. Do not miss a single opportunity with easy access to quick transactions.',
+    iosLink:
+    'https://apps.apple.com/eg/app/%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A9/id6499593785?platform=iphone',
+  ),
+
+  ProjectUtils(
+    image: 'assets/images/projects/electro_mesr.png',
+    title: 'الكترو مصر',
+    subtitle:
+    'Electro Misr is the first and largest store specializing in electronics and electrical appliances. You will find many products and exclusive offers.',
+    iosLink:
+    'https://apps.apple.com/eg/app/%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88-%D9%85%D8%B5%D8%B1/id6467556195?platform=iphone',
+  ),
+
+  ProjectUtils(
+    image: 'assets/images/projects/electro_mesr.png',
+    title: 'الكترو مصر',
+    subtitle:
+    'Electro Misr is the first and largest store specializing in electronics and electrical appliances. You will find many products and exclusive offers.',
+    iosLink:
+    'https://apps.apple.com/eg/app/%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88-%D9%85%D8%B5%D8%B1/id6467556195?platform=iphone',
+  ),
+
+  ProjectUtils(
+    image: 'assets/images/projects/cylia.png',
+    title: 'Cylia',
+    subtitle:
+    'The largest selection of womens products and exclusive offers. The shopping app lets you choose from a wide variety of high-quality products at the best prices, as well as various secure paid options.Do not miss out on any opportunity with easy access to fast transactions.',
+    iosLink:
+    'https://apps.apple.com/eg/app/cylia/id6502105540?platform=iphone',
+  ),
+
+  ProjectUtils(
+    image: 'assets/images/projects/hezaa.png',
+    title: 'Hezaa',
+    subtitle:
+    'The largest selection of products and exclusive offers. The shopping app lets you choose from a wide variety of high-quality products at the best prices.',
+    iosLink:
+    'https://apps.apple.com/eg/app/hezaa/id6474489046?platform=iphone',
+  ),
+
 ];
 
 // ###############
@@ -91,6 +103,8 @@ List<ProjectUtils> workProjectUtils = [
     'Nour gomla for wholesale, now you can buy all your items with ease and comfort with many features to bring you the best of what you are looking for.',
     iosLink:
     "https://apps.apple.com/eg/app/%D9%86%D9%88%D8%B1-%D8%AC%D9%85%D9%84%D8%A9/id1582877527?platform=iphone",
+    androidLink:
+    "https://play.google.com/store/apps/details?id=com.devetechno.nourgomla",
   ),
 
   ProjectUtils(
@@ -100,6 +114,7 @@ List<ProjectUtils> workProjectUtils = [
     'The Tayebat app offers a wide range of consumer goods and restaurant supplies.',
     iosLink:
     "https://apps.apple.com/eg/app/%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA-%D9%84%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/id6462309380",
+
   ),
   ProjectUtils(
     image: 'assets/images/projects/elga3an.png',
@@ -192,28 +207,15 @@ List<ProjectUtils> workProjectUtils = [
     "https://play.google.com/store/apps/details?id=com.elmashriqandkhraman.bookinglab",
   ),
 
-  // ProjectUtils(
-  //   image: 'assets/images/projects/w01.png',
-  //   title: 'English Brain Craft',
-  //   subtitle:
-  //       'This is an English learning app for students to learn English through various methods.',
-  //   androidLink:
-  //       'https://play.google.com/store/apps/details?id=kr.co.evolcano.donotstudy',
-  //   iosLink:
-  //       "https://apps.apple.com/kr/app/%EC%98%81%EC%96%B4%EB%A8%B8%EB%A6%AC-%EA%B3%B5%EC%9E%91%EC%86%8C/id1507102714",
-  // ),
-  // ProjectUtils(
-  //   image: 'assets/images/projects/w02.png',
-  //   title: 'Online Shop Web App',
-  //   subtitle:
-  //       'This is a responsive online shop web application for car engine oil.',
-  //   webLink: 'https://www.elo.best',
-  // ),
-  // ProjectUtils(
-  //   image: 'assets/images/projects/w03.jpeg',
-  //   title: 'Advertisement Management System',
-  //   subtitle:
-  //       'This is an Advertisement Management System to buy, sell, and manage advertisement.',
-  //   webLink: 'https://www.externally.unavailable.project',
-  // ),
+  ProjectUtils(
+    image: 'assets/images/projects/pet_finder.png',
+    title: 'Pet Finder',
+    subtitle:
+        'Pet Finder is a comprehensive app designed for pet owners and animal lovers. Whether you are managing your pets information, searching for a lost pet, or helping reunite others with their pets, Pet Finder has all the tools you need. Keep your pets safe and easily accessible to the community with Pet Finders user-friendly interface and seamless functionalities.',
+    androidLink:
+        'https://play.google.com/store/apps/details?id=com.petfinderuae.petfinder',
+    iosLink:
+        "https://apps.apple.com/eg/app/pet-finder/id6736626473?platform=iphone",
+  ),
+
 ];
