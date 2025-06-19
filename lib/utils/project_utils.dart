@@ -65,15 +65,6 @@ List<ProjectUtils> hobbyProjectUtils = [
   ),
 
   ProjectUtils(
-    image: 'assets/images/projects/electro_mesr.png',
-    title: 'الكترو مصر',
-    subtitle:
-    'Electro Misr is the first and largest store specializing in electronics and electrical appliances. You will find many products and exclusive offers.',
-    iosLink:
-    'https://apps.apple.com/eg/app/%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88-%D9%85%D8%B5%D8%B1/id6467556195?platform=iphone',
-  ),
-
-  ProjectUtils(
     image: 'assets/images/projects/cylia.png',
     title: 'Cylia',
     subtitle:

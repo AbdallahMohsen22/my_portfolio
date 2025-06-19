@@ -8,13 +8,18 @@ class CustomTextField extends StatelessWidget {
     this.controller,
     this.maxLines = 1,
     this.hintText,
+    this.validator,
+    this.onSaved,
+
   });
   final TextEditingController? controller;
   final int maxLines;
   final String? hintText;
+  final String? Function(String?)? validator;
+  final void Function(String?)? onSaved;
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
       controller: controller,
       maxLines: maxLines,
       style: const TextStyle(
@@ -32,6 +37,8 @@ class CustomTextField extends StatelessWidget {
           color: AppColors.hintDark,
         ),
       ),
+      validator: validator,
+      onSaved: onSaved,
     );
   }
 

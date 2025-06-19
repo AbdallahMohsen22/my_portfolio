@@ -12,7 +12,7 @@ class Footer extends StatelessWidget {
       width: double.maxFinite,
       alignment: Alignment.center,
       child: const Text(
-        "Made by Abdallah Mohsen with Flutter 3.29.0",
+        "Made by Abdallah Mohsen with Flutter 3.32.4",
         style: TextStyle(
           fontWeight: FontWeight.w400,
           color: AppColors.whiteSecondary,
