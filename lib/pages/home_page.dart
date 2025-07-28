@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/constants/colors.dart';
 import 'package:my_portfolio/widgets/main_desktop.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:js' as js;
 import '../constants/size.dart';
 import '../constants/sns_links.dart';
@@ -38,9 +39,9 @@ class _HomePageState extends State<HomePage> {
         endDrawer: constraints.maxWidth >= kMinDesktopWidth
             ? null
             : DrawerMobile(onNavItemTap: (int navIndex) {
-          scaffoldKey.currentState?.closeEndDrawer();
-          scrollToSection(navIndex);
-        }),
+                scaffoldKey.currentState?.closeEndDrawer();
+                scrollToSection(navIndex);
+              }),
         body: SingleChildScrollView(
           controller: scrollController,
           scrollDirection: Axis.vertical,
@@ -62,9 +63,25 @@ class _HomePageState extends State<HomePage> {
                 ),
 
               if (constraints.maxWidth >= kMinDesktopWidth)
-                const MainDesktop()
+                MainDesktop(
+                  onContactButtonPressed: () {
+                    Scrollable.ensureVisible(
+                      navbarKeys[3].currentContext!,
+                      duration: const Duration(milliseconds: 500),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                )
               else
-                const MainMobile(),
+                MainMobile(
+                  onContactButtonPressed: () {
+                    Scrollable.ensureVisible(
+                      navbarKeys[3].currentContext!,
+                      duration: const Duration(milliseconds: 500),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                ),
 
               // SKILLS
               Container(
@@ -114,6 +131,19 @@ class _HomePageState extends State<HomePage> {
             ],
           ),
         ),
+        floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
+        floatingActionButton: FloatingActionButton(
+          backgroundColor: Colors.transparent,
+          onPressed: (){
+            launchWhatsApp(context, SnsLinks.telegram);
+          },
+          shape: const CircleBorder(),
+          child: Image.asset(
+            'assets/images/telegram.png',
+            width: 50,
+            height: 50,
+          ),
+        ),
       );
     });
   }
@@ -131,5 +161,12 @@ class _HomePageState extends State<HomePage> {
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
+  }
+
+  void launchWhatsApp(BuildContext context, String url) async {
+    final Uri uri = Uri.parse(url);
+    if (!await launchUrl(uri)) {
+      throw 'Could not launch $url';
+    }
   }
 }

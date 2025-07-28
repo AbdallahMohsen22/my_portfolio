@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../constants/colors.dart';
 
 class MainDesktop extends StatelessWidget {
-  const MainDesktop({super.key});
+  final VoidCallback? onContactButtonPressed;
+  const MainDesktop({super.key, this.onContactButtonPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +32,12 @@ class MainDesktop extends StatelessWidget {
               SizedBox(
                 width: 250,
                 child: ElevatedButton(
-                  onPressed: (){},
-                  child: Text("Get in touch",style: TextStyle(color: AppColors.whitePrimary),),
+                  onPressed: () {
+                    if (onContactButtonPressed != null) {
+                      onContactButtonPressed!();
+                    }
+                  },
+                  child: Text("Get in touch",style: TextStyle(color: Colors.white),),
                 ),
               ),
             ],

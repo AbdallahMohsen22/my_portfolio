@@ -5,4 +5,5 @@ class SnsLinks {
   static const String instagram = "https://www.instagram.com/abdallah_mo7sen?igsh=MXB1Yzc2eGRqMjNx";
   static const String telegram = "https://telegram.me/AbdallahMohsen22";
   static const String blog = "https://cvrest.com/cv/abdallahmohsen144?page=portfolio";
+  static const String whatsApp = "whatsapp://send?phone=201200000000";
 }

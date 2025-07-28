@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../constants/colors.dart';
 
 class MainMobile extends StatelessWidget {
-  const MainMobile({super.key});
+  final VoidCallback? onContactButtonPressed;
+  const MainMobile({super.key, this.onContactButtonPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +54,12 @@ class MainMobile extends StatelessWidget {
           SizedBox(
             width: 190,
             child: ElevatedButton(
-              onPressed: (){},
-              child: Text("Get in touch"),
+              onPressed: () {
+                if (onContactButtonPressed != null) {
+                  onContactButtonPressed!();
+                }
+              },
+              child: Text("Get in touch",style: TextStyle(color: Colors.white),),
             ),
           ),
 

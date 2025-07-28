@@ -3,6 +3,7 @@ import 'package:my_portfolio/pages/home_page.dart';
 import 'package:my_portfolio/stayles/theme.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 

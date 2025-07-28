@@ -209,4 +209,14 @@ List<ProjectUtils> workProjectUtils = [
         "https://apps.apple.com/eg/app/pet-finder/id6736626473?platform=iphone",
   ),
 
+  ProjectUtils(
+    image: 'assets/images/projects/yes_sir.png',
+    title: 'Yes Sir - يس سير',
+    subtitle: "Yes Sir is your all-in-one platform to connect clients with reliable service providers nearby. Whether you need home cleaning, repairs, delivery, or any professional help — Yes Sir makes it simple to find, book, and get the job done.",
+    androidLink:
+    'https://play.google.com/store/apps/details?id=com.yes_sir.app',
+    // iosLink:
+    // "https://apps.apple.com/eg/app/pet-finder/id6736626473?platform=iphone",
+  ),
+
 ];
