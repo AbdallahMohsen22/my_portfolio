@@ -82,12 +82,12 @@ List<ProjectUtils> hobbyProjectUtils = [
     'https://apps.apple.com/eg/app/hezaa/id6474489046?platform=iphone',
   ),
 
-  ProjectUtils(
-    image: 'assets/images/projects/sindbad.png',
-    title: 'Sindbad',
-    subtitle:
-    "Sindbad is Your first destination for advertising your upcoming trip and receiving purchase orders from abroad. Advertise your upcoming trip and receive purchase orders from those interested in purchasing from the country you'll be traveling to, and easily earn extra income.",
-    ),
+  // ProjectUtils(
+  //   image: 'assets/images/projects/sindbad.png',
+  //   title: 'Sindbad',
+  //   subtitle:
+  //   "Sindbad is Your first destination for advertising your upcoming trip and receiving purchase orders from abroad. Advertise your upcoming trip and receive purchase orders from those interested in purchasing from the country you'll be traveling to, and easily earn extra income.",
+  //   ),
 
 ];
 
