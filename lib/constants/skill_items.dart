@@ -27,27 +27,51 @@ const List<Map> skillItems = [
     "title": "Dart",
   },
   {
-    "img": "assets/images/html5.png",
-    "title": "HTML5",
+    "img": "assets/images/state_management.png",
+    "title": "State Management",
   },
   {
-    "img": "assets/images/css3.png",
-    "title": "CSS3",
+    "img": "assets/images/api_integration.png",
+    "title": "API Integration",
   },
   {
-    "img": "assets/images/javascript.png",
-    "title": "JS",
+    "img": "assets/images/performance_optimization.png",
+    "title": "Performance Optimization",
   },
   {
-    "img": "assets/images/hugo.png",
-    "title": "Hugo",
+    "img": "assets/images/uiux_design.png",
+    "title": "UI/UX Design",
   },
   {
-    "img": "assets/images/docker.png",
-    "title": "Docker",
+    "img": "assets/images/github.png",
+    "title": "GitHup",
+  },
+  {
+    "img": "assets/images/google_play.png",
+    "title": "Google Play",
+  },
+  {
+    "img": "assets/images/app_store.png",
+    "title": "App Store",
+  },
+  {
+    "img": "assets/images/firebase.png",
+    "title": "Firebase",
+  },
+  {
+    "img": "assets/images/laravel.png",
+    "title": "Laravel",
   },
   {
     "img": "assets/images/python.png",
     "title": "Python",
+  },
+  {
+    "img": "assets/images/c++.png",
+    "title": "C++",
+  },
+  {
+    "img": "assets/images/java.png",
+    "title": "Java",
   }
 ];
