@@ -203,6 +203,8 @@ List<ProjectUtils> workProjectUtils = [
     'Booking Lab is a place to book medical tests and find out the prices of medical tests in various laboratories. You can also learn about the test preparations that must be followed before the test. Booking Lab offers you the service of booking and testing with the best medical testing laboratories in Egypt, with discounts of up to 75%. With Booking Lab, book and get tested with peace of mind...your health is our priority.',
     androidLink:
     "https://play.google.com/store/apps/details?id=com.elmashriqandkhraman.bookinglab",
+    iosLink:
+      "https://apps.apple.com/us/app/%D8%A8%D9%88%D9%83%D9%8A%D9%86%D8%AC-%D9%84%D8%A7%D8%A8-booking-lab/id6748021643",
   ),
 
   ProjectUtils(
