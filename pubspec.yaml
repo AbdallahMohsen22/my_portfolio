@@ -1,5 +1,5 @@
 name: my_portfolio
-description: "A new Flutter project."
+description: "Portfolio of Abdallah Mohsen, Flutter developer."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -37,6 +37,7 @@ dependencies:
   mailer: ^6.4.1
   http: ^1.4.0
   url_launcher: ^6.3.2
+  google_fonts: ^8.2.1
 
 dev_dependencies:
   flutter_test:

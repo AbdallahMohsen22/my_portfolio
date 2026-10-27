@@ -1,11 +1,11 @@
 {
-    "name": "my_portfolio",
-    "short_name": "my_portfolio",
+    "name": "Abdallah Mohsen | Flutter Developer",
+    "short_name": "Abdallah Mohsen",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0C0F",
+    "theme_color": "#0A0C0F",
+    "description": "Portfolio of Abdallah Mohsen, Flutter developer.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

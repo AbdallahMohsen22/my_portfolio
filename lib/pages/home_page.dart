@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/constants/colors.dart';
-import 'package:my_portfolio/widgets/main_desktop.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'dart:js' as js;
-import '../constants/size.dart';
+
 import '../constants/sns_links.dart';
+import '../theme/app_theme.dart';
+import '../utils/open_url.dart';
+import '../widgets/about_section.dart';
+import '../widgets/background_layer.dart';
 import '../widgets/contact_section.dart';
-import '../widgets/drawer_mobile.dart';
 import '../widgets/footer.dart';
-import '../widgets/header_desktop.dart';
-import '../widgets/header_mobile.dart';
-import '../widgets/main_mobile.dart';
+import '../widgets/hero_section.dart';
+import '../widgets/nav_bar.dart';
 import '../widgets/projects_section.dart';
-import '../widgets/skills_desktop.dart';
-import '../widgets/skills_mobile.dart';
+import '../widgets/skills_section.dart';
+import '../widgets/tech_marquee.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -23,150 +21,163 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final scaffoldKey = GlobalKey<ScaffoldState>();
   final scrollController = ScrollController();
-  final List<GlobalKey> navbarKeys = List.generate(4, (index) => GlobalKey());
+  final pointer = ValueNotifier<Offset?>(null);
+
+  /// One key per entry in [navTitles]: About, Skills, Projects, Contact.
+  final List<GlobalKey> sectionKeys =
+      List.generate(navTitles.length, (_) => GlobalKey());
+
+  int activeIndex = -1;
 
   @override
-  Widget build(BuildContext context) {
-    final screenSize = MediaQuery.of(context).size;
-    final screenWidth = screenSize.width;
-
-    return LayoutBuilder(builder: (context, constraints) {
-      return Scaffold(
-        key: scaffoldKey,
-        backgroundColor: AppColors.scaffoldBg,
-        endDrawer: constraints.maxWidth >= kMinDesktopWidth
-            ? null
-            : DrawerMobile(onNavItemTap: (int navIndex) {
-                scaffoldKey.currentState?.closeEndDrawer();
-                scrollToSection(navIndex);
-              }),
-        body: SingleChildScrollView(
-          controller: scrollController,
-          scrollDirection: Axis.vertical,
-          child: Column(
-            children: [
-              SizedBox(key: navbarKeys.first),
-
-              // MAIN
-              if (constraints.maxWidth >= kMinDesktopWidth)
-                HeaderDesktop(onNavMenuTap: (int navIndex) {
-                  scrollToSection(navIndex);
-                })
-              else
-                HeaderMobile(
-                  onLogoTap: () {},
-                  onMenuTap: () {
-                    scaffoldKey.currentState?.openEndDrawer();
-                  },
-                ),
-
-              if (constraints.maxWidth >= kMinDesktopWidth)
-                MainDesktop(
-                  onContactButtonPressed: () {
-                    Scrollable.ensureVisible(
-                      navbarKeys[3].currentContext!,
-                      duration: const Duration(milliseconds: 500),
-                      curve: Curves.easeInOut,
-                    );
-                  },
-                )
-              else
-                MainMobile(
-                  onContactButtonPressed: () {
-                    Scrollable.ensureVisible(
-                      navbarKeys[3].currentContext!,
-                      duration: const Duration(milliseconds: 500),
-                      curve: Curves.easeInOut,
-                    );
-                  },
-                ),
-
-              // SKILLS
-              Container(
-                key: navbarKeys[1],
-                width: screenWidth,
-                padding: const EdgeInsets.fromLTRB(25, 20, 25, 60),
-                color: AppColors.bgLight1,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // title
-                    const Text(
-                      "What I can do",
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.whitePrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 50),
-
-                    // platforms and skills
-                    if (constraints.maxWidth >= kMedDesktopWidth)
-                      const SkillsDesktop()
-                    else
-                      const SkillsMobile(),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 30),
-
-              // PROJECTS
-              ProjectsSection(
-                key: navbarKeys[2],
-              ),
-
-              const SizedBox(height: 30),
-
-              // CONTACT
-              ContactSection(
-                key: navbarKeys[3],
-              ),
-              const SizedBox(height: 30),
-
-              // FOOTER
-              const Footer(),
-            ],
-          ),
-        ),
-        floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
-        floatingActionButton: FloatingActionButton(
-          backgroundColor: Colors.transparent,
-          onPressed: (){
-            launchWhatsApp(context, SnsLinks.telegram);
-          },
-          shape: const CircleBorder(),
-          child: Image.asset(
-            'assets/images/telegram.png',
-            width: 50,
-            height: 50,
-          ),
-        ),
-      );
-    });
+  void initState() {
+    super.initState();
+    scrollController.addListener(_updateActiveSection);
   }
 
-  void scrollToSection(int navIndex) {
-    if (navIndex == 4) {
-      // open a blog page
-      js.context.callMethod('open', [SnsLinks.blog]);
-      return;
-    }
+  @override
+  void dispose() {
+    scrollController.dispose();
+    pointer.dispose();
+    super.dispose();
+  }
 
-    final key = navbarKeys[navIndex];
+  void _updateActiveSection() {
+    var index = -1;
+    final probe = MediaQuery.sizeOf(context).height * 0.35;
+    for (int i = 0; i < sectionKeys.length; i++) {
+      final box = sectionKeys[i].currentContext?.findRenderObject();
+      if (box is RenderBox && box.attached) {
+        if (box.localToGlobal(Offset.zero).dy <= probe) index = i;
+      }
+    }
+    if (scrollController.position.extentAfter < 40) {
+      index = sectionKeys.length - 1;
+    }
+    if (index != activeIndex) setState(() => activeIndex = index);
+  }
+
+  void scrollToSection(int index) {
+    final ctx = sectionKeys[index].currentContext;
+    if (ctx == null) return;
     Scrollable.ensureVisible(
-      key.currentContext!,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
+      ctx,
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeInOutCubic,
     );
   }
 
-  void launchWhatsApp(BuildContext context, String url) async {
-    final Uri uri = Uri.parse(url);
-    if (!await launchUrl(uri)) {
-      throw 'Could not launch $url';
-    }
+  void scrollToTop() {
+    scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final projectsIndex = navTitles.indexOf('Projects');
+    final contactIndex = navTitles.indexOf('Contact');
+
+    return Scaffold(
+      body: MouseRegion(
+        onHover: (e) => pointer.value = e.position,
+        onExit: (_) => pointer.value = null,
+        child: Stack(
+          children: [
+            Positioned.fill(child: BackgroundLayer(pointer: pointer)),
+            Positioned.fill(
+              child: SingleChildScrollView(
+                controller: scrollController,
+                child: Column(
+                  children: [
+                    HeroSection(
+                      pointer: pointer,
+                      onProjectsTap: () => scrollToSection(projectsIndex),
+                      onContactTap: () => scrollToSection(contactIndex),
+                    ),
+                    const TechMarquee(),
+                    AboutSection(key: sectionKeys[0]),
+                    SkillsSection(key: sectionKeys[1]),
+                    ProjectsSection(key: sectionKeys[2]),
+                    ContactSection(key: sectionKeys[3]),
+                    Footer(onBackToTop: scrollToTop),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: NavBar(
+                controller: scrollController,
+                activeIndex: activeIndex,
+                onNavTap: scrollToSection,
+                onLogoTap: scrollToTop,
+                onMenuTap: () =>
+                    showMobileMenu(context, onNavTap: scrollToSection),
+              ),
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: _TelegramButton(controller: scrollController),
+    );
+  }
+}
+
+/// Quick-chat shortcut that slides in once the visitor scrolls past the hero.
+class _TelegramButton extends StatelessWidget {
+  const _TelegramButton({required this.controller});
+
+  final ScrollController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        final show = controller.hasClients &&
+            controller.offset > MediaQuery.sizeOf(context).height * 0.6;
+        return AnimatedSlide(
+          offset: show ? Offset.zero : const Offset(0, 2),
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeOutCubic,
+          child: AnimatedOpacity(
+            opacity: show ? 1 : 0,
+            duration: const Duration(milliseconds: 300),
+            child: IgnorePointer(ignoring: !show, child: child),
+          ),
+        );
+      },
+      child: Tooltip(
+        message: 'Chat on Telegram',
+        child: InkWell(
+          onTap: () => openUrl(SnsLinks.telegram),
+          customBorder: const CircleBorder(),
+          child: Container(
+            width: 58,
+            height: 58,
+            padding: const EdgeInsets.all(13),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.surfaceHi,
+              border: Border.all(color: AppColors.lineStrong),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x80000000),
+                  blurRadius: 24,
+                  offset: Offset(0, 10),
+                ),
+              ],
+            ),
+            child: Image.asset('assets/images/telegram.png'),
+          ),
+        ),
+      ),
+    );
   }
 }

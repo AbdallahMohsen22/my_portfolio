@@ -1,12 +1,29 @@
-# my_portfolio
+# Abdallah Mohsen | Flutter Developer Portfolio
 
-My Portfolio
+A personal portfolio built entirely with Flutter Web: animated hero, interactive
+background, skills bento grid, filterable project gallery with details dialog,
+and a working contact form (EmailJS).
 
-🌐 My Portfolio 
-![Screenshot (14)](https://github.com/user-attachments/assets/0657c801-2d4e-4e1c-847d-3e38d9c31790)
+## Run locally
 
+```bash
+flutter pub get
+flutter run -d chrome
+```
 
-![Screenshot (15)](https://github.com/user-attachments/assets/49d08abb-76d0-4155-8803-ae9576a445c3)
+## Add or edit a project
 
+All projects live in `lib/utils/project_utils.dart`. Add a `ProjectUtils(...)`
+entry with an image in `assets/images/projects/` (WebP, about 1280px wide), a
+category, and at least one store link. The counters on the page update
+automatically. `flutter test` checks that every image exists and every link is
+well formed.
 
-![Screenshot (16)](https://github.com/user-attachments/assets/3de93e1c-103c-4592-a2e9-b0f8f9b96988)
+## Deploy (Vercel)
+
+The repo is ready for Vercel: `vercel.json` + `scripts/vercel_install.sh`
+install Flutter in the build container and publish `build/web`.
+
+1. Sign in at https://vercel.com with GitHub.
+2. **Add New → Project**, import this repository, keep the detected settings, press **Deploy**.
+3. Every push to `main` redeploys automatically.
