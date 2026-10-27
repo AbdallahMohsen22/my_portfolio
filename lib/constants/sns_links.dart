@@ -5,7 +5,7 @@ class SnsLinks {
   static const String instagram = "https://www.instagram.com/abdallah_mo7sen?igsh=MXB1Yzc2eGRqMjNx";
   static const String telegram = "https://telegram.me/AbdallahMohsen22";
   static const String cv =
-      "https://drive.google.com/file/d/1c-xF-js33UoFsMTpAOjM-Cg_YnWW2riC/view?usp=drive_link";
+      "https://drive.google.com/file/d/1sX1l6fIXk68rfB7DDD78dxItBaETlTAg/view?usp=drive_link";
 }
 
 class SocialLink {
