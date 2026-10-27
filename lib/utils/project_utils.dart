@@ -1,6 +1,8 @@
 enum ProjectCategory {
   ecommerce('E-commerce'),
   services('Services & delivery'),
+  medical('Medical services'),
+  communication('Communication'),
   marketplace('Marketplaces'),
   business('Business tools');
 
@@ -37,6 +39,63 @@ int get bothStoresCount => projects
 // Ordered by priority: the first projects are the ones shown before
 // "Show all" is pressed.
 const List<ProjectUtils> projects = [
+  // Latest releases first.
+  ProjectUtils(
+    image: 'assets/images/projects/snapcalls.webp',
+    title: 'Snapcalls',
+    category: ProjectCategory.communication,
+    subtitle:
+        'An all-in-one calling app for voice, HD video and chat. Low-latency calls that hold up on weak networks, group video and audio conferences, and scheduled calls with automatic reminders so you never miss an important conversation.',
+    iosLink: "https://apps.apple.com/us/app/snapcalls/id6757955965",
+  ),
+  ProjectUtils(
+    image: 'assets/images/projects/hospedale.webp',
+    title: 'Hospedale',
+    category: ProjectCategory.medical,
+    subtitle:
+        'The patient app for Hospedale. Book doctor and nurse home visits, imaging and home care by specialty and availability, follow upcoming and previous visits, read medical reports and stay in touch with healthcare providers.',
+    androidLink: "https://play.google.com/store/apps/details?id=com.hospedale.app",
+    iosLink: "https://apps.apple.com/us/app/hospedale/id6775408452",
+  ),
+  ProjectUtils(
+    image: 'assets/images/projects/hospedale_provider.webp',
+    title: 'Hospedale Provider',
+    category: ProjectCategory.medical,
+    subtitle:
+        'The companion app for doctors and nurses on Hospedale. Providers manage appointments and their schedule, review patient information before each visit, track visit status and history, and create medical reports in one place.',
+    androidLink:
+        "https://play.google.com/store/apps/details?id=com.hospedale_provider.app",
+    iosLink: "https://apps.apple.com/us/app/hospedale-provider/id6804744644",
+  ),
+  ProjectUtils(
+    image: 'assets/images/projects/swwaa.webp',
+    title: 'Swwaa سوا',
+    category: ProjectCategory.ecommerce,
+    subtitle:
+        'Online shopping and smart auctions in one app. Shop local and international products at competitive prices, and bid on your favorite items in live interactive auctions.',
+    androidLink: "https://play.google.com/store/apps/details?id=com.swwaa.user",
+    iosLink: "https://apps.apple.com/us/app/%D8%B3%D9%88%D8%A7/id6806634005",
+  ),
+  ProjectUtils(
+    image: 'assets/images/projects/swwaa_vendor.webp',
+    title: 'Swwaa Vendor سوا البائع',
+    category: ProjectCategory.business,
+    subtitle:
+        'The seller app for Swwaa. Vendors create and manage their store, add products with images, prices and stock, and follow orders and sales from one place.',
+    androidLink:
+        "https://play.google.com/store/apps/details?id=com.swwaa.vendor",
+    iosLink:
+        "https://apps.apple.com/us/app/%D8%B3%D9%88%D8%A7-%D8%A7%D9%84%D8%A8%D8%A7%D8%A6%D8%B9/id6813179729",
+  ),
+  ProjectUtils(
+    image: 'assets/images/projects/damarota.webp',
+    title: 'Damarota داماروتا',
+    category: ProjectCategory.marketplace,
+    subtitle:
+        'The first automotive business hub in Dubai. One destination for the world of cars, from trading to investment.',
+    iosLink:
+        "https://apps.apple.com/us/app/damarota-%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%D9%88%D8%AA%D8%A7/id6757470298",
+  ),
   ProjectUtils(
     image: 'assets/images/projects/tech_track.webp',
     title: 'TechsupTimeTrack',
@@ -121,7 +180,7 @@ const List<ProjectUtils> projects = [
   ProjectUtils(
     image: 'assets/images/projects/booking_lab.webp',
     title: 'Booking Lab بوكينج لاب',
-    category: ProjectCategory.services,
+    category: ProjectCategory.medical,
     subtitle:
         'Book medical tests and compare prices across laboratories in Egypt, with discounts of up to 75%. Users also see the preparation steps required before each test, so they can book and get tested with peace of mind.',
     androidLink:
@@ -232,35 +291,6 @@ const List<ProjectUtils> projects = [
     subtitle:
         'A car rental service in Saudi Arabia. Rent a car quickly and easily from a wide range of vehicles, from economy cars to luxury models, for road trips, business or everyday driving.',
     androidLink: "https://play.google.com/store/apps/details?id=com.coddiv.prime",
-  ),
-  ProjectUtils(
-    image: 'assets/images/projects/damarota.webp',
-    title: 'Damarota داماروتا',
-    category: ProjectCategory.marketplace,
-    subtitle:
-        'The first automotive business hub in Dubai. One destination for the world of cars, from trading to investment.',
-    iosLink:
-        "https://apps.apple.com/us/app/damarota-%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%D9%88%D8%AA%D8%A7/id6757470298",
-  ),
-  ProjectUtils(
-    image: 'assets/images/projects/swwaa.webp',
-    title: 'Swwaa سوا',
-    category: ProjectCategory.ecommerce,
-    subtitle:
-        'Online shopping and smart auctions in one app. Shop local and international products at competitive prices, and bid on your favorite items in live interactive auctions.',
-    androidLink: "https://play.google.com/store/apps/details?id=com.swwaa.user",
-    iosLink: "https://apps.apple.com/us/app/%D8%B3%D9%88%D8%A7/id6806634005",
-  ),
-  ProjectUtils(
-    image: 'assets/images/projects/swwaa_vendor.webp',
-    title: 'Swwaa Vendor سوا البائع',
-    category: ProjectCategory.business,
-    subtitle:
-        'The seller app for Swwaa. Vendors create and manage their store, add products with images, prices and stock, and follow orders and sales from one place.',
-    androidLink:
-        "https://play.google.com/store/apps/details?id=com.swwaa.vendor",
-    iosLink:
-        "https://apps.apple.com/us/app/%D8%B3%D9%88%D8%A7-%D8%A7%D9%84%D8%A8%D8%A7%D8%A6%D8%B9/id6813179729",
   ),
   ProjectUtils(
     image: 'assets/images/projects/iubito.webp',
