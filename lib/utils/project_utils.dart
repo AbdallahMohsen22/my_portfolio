@@ -32,14 +32,22 @@ class ProjectUtils {
 
 int get iosAppCount => projects.where((p) => p.iosLink != null).length;
 int get androidAppCount => projects.where((p) => p.androidLink != null).length;
-int get bothStoresCount => projects
-    .where((p) => p.iosLink != null && p.androidLink != null)
-    .length;
+int get bothStoresCount =>
+    projects.where((p) => p.iosLink != null && p.androidLink != null).length;
 
 // Ordered by priority: the first projects are the ones shown before
 // "Show all" is pressed.
 const List<ProjectUtils> projects = [
   // Latest releases first.
+  ProjectUtils(
+    image: 'assets/images/projects/tamam_flex.webp',
+    title: 'Tamam Flex تمام فليكس',
+    category: ProjectCategory.business,
+    subtitle:
+        'Attendance and working hours for temporary and seasonal staff. Workers check in and out, see their assigned shifts and review their attendance history, while managers follow their teams and keep records organized for daily operations.',
+    androidLink: "https://play.google.com/store/apps/details?id=com.tamam.flex",
+    iosLink: "https://apps.apple.com/us/app/tamam-flex/id6830672130",
+  ),
   ProjectUtils(
     image: 'assets/images/projects/snapcalls.webp',
     title: 'Snapcalls',
@@ -54,7 +62,8 @@ const List<ProjectUtils> projects = [
     category: ProjectCategory.medical,
     subtitle:
         'The patient app for Hospedale. Book doctor and nurse home visits, imaging and home care by specialty and availability, follow upcoming and previous visits, read medical reports and stay in touch with healthcare providers.',
-    androidLink: "https://play.google.com/store/apps/details?id=com.hospedale.app",
+    androidLink:
+        "https://play.google.com/store/apps/details?id=com.hospedale.app",
     iosLink: "https://apps.apple.com/us/app/hospedale/id6775408452",
   ),
   ProjectUtils(
@@ -107,14 +116,15 @@ const List<ProjectUtils> projects = [
         "https://play.google.com/store/apps/details?id=techsuptime.track",
   ),
   ProjectUtils(
-    image: 'assets/images/projects/tamam_attendance.webp',
-    title: 'Tamam Attendance',
-    category: ProjectCategory.business,
-    subtitle:
-        'A leading attendance management app in Saudi Arabia. Employees record attendance with facial recognition and GPS tracking, keeping records accurate and compliant with labor laws. It offers real-time attendance monitoring, detailed reports and integration with HR systems.',
-    androidLink:
-        "https://play.google.com/store/apps/details?id=com.techsup.tamam_app",
-  ),
+      image: 'assets/images/projects/tamam_attendance.webp',
+      title: 'Tamam Attendance',
+      category: ProjectCategory.business,
+      subtitle:
+          'A leading attendance management app in Saudi Arabia. Employees record attendance with facial recognition and GPS tracking, keeping records accurate and compliant with labor laws. It offers real-time attendance monitoring, detailed reports and integration with HR systems.',
+      androidLink:
+          "https://play.google.com/store/apps/details?id=com.techsup.tamam_app",
+      iosLink: "https://apps.apple.com/us/app/tamam-attendance/id6775738802"),
+
   ProjectUtils(
     image: 'assets/images/projects/reclean.webp',
     title: 'Reclean',
@@ -264,7 +274,8 @@ const List<ProjectUtils> projects = [
     category: ProjectCategory.services,
     subtitle:
         'An all-in-one platform that connects clients with reliable service providers nearby. Whether you need home cleaning, repairs, delivery or any professional help, Yes Sir makes it simple to find, book and get the job done.',
-    androidLink: 'https://play.google.com/store/apps/details?id=com.yes_sir.app',
+    androidLink:
+        'https://play.google.com/store/apps/details?id=com.yes_sir.app',
   ),
   ProjectUtils(
     image: 'assets/images/projects/kazaband.webp',
@@ -290,7 +301,8 @@ const List<ProjectUtils> projects = [
     category: ProjectCategory.services,
     subtitle:
         'A car rental service in Saudi Arabia. Rent a car quickly and easily from a wide range of vehicles, from economy cars to luxury models, for road trips, business or everyday driving.',
-    androidLink: "https://play.google.com/store/apps/details?id=com.coddiv.prime",
+    androidLink:
+        "https://play.google.com/store/apps/details?id=com.coddiv.prime",
   ),
   ProjectUtils(
     image: 'assets/images/projects/iubito.webp',
